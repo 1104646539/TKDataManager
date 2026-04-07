@@ -1,0 +1,131 @@
+﻿<UserControl x:Class="TKDataManager.Views.PrintSettingView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:hc="https://handyorg.github.io/handycontrol"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        d:DataContext="{d:DesignInstance vm:PrintSettingViewModel}"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:TKDataManager"
+        xmlns:local1="clr-namespace:TKDataManager.converter"
+        xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+        xmlns:prism="http://prismlibrary.com/"
+        prism:ViewModelLocator.AutoWireViewModel="True"
+        xmlns:behavior="clr-namespace:TKDataManager.behavior"
+        xmlns:i2="http://schemas.microsoft.com/expression/2010/interactivity"
+        xmlns:vm="clr-namespace:TKDataManager.ViewModels"
+        Name="w"
+        Height="auto"
+        d:Width="1920"
+        d:Height="1080"
+        mc:Ignorable="d"
+        Width="auto">
+    <i2:Interaction.Behaviors>
+        <behavior:UserControlBehavior Close="{Binding IsClose}"/>
+    </i2:Interaction.Behaviors>
+    <UserControl.Resources>
+        <local1:IntToBooleanConverter x:Key="IntToBooleanConverter"/>
+    </UserControl.Resources>
+    <ScrollViewer Background="{StaticResource MyBackgroundBrush}">
+        <Grid >
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+            </Grid.RowDefinitions>
+            <Border CornerRadius="8" Margin="10,10,10,0" Padding="0" Style="{StaticResource BorderRegion}" >
+                <StackPanel Orientation="Vertical" Background="{StaticResource MyWhiteBrush}">
+                    <StackPanel Background="{StaticResource MyGroundBoxHeaderBrush}">
+                        <TextBlock Margin="10,10,0,20" Style="{StaticResource TextBlockDefault}"  HorizontalAlignment="Left" FontWeight="DemiBold" VerticalAlignment="Center" FontSize="20" Text="打印设置"></TextBlock>
+                    </StackPanel>
+                    <StackPanel Orientation="Vertical">
+                        <StackPanel Orientation="Horizontal">
+                            <ToggleButton Margin="10,10,0,10" IsChecked="{Binding Config.is_auto_print}" FontSize="20" MinWidth="180" Height="auto" Content="自动打印检测报告" Style="{StaticResource ToggleButtonSwitch}"></ToggleButton>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="10,10,0,10">
+                            <TextBlock Width="auto" Style="{StaticResource TextBlockDefault}" FontSize="20"  Foreground="{StaticResource MyTextHintBrush}"  Margin="0,0,0,0">选择打印机：</TextBlock>
+                            <ComboBox MinWidth="250" Name="cbPrinters"  Foreground="{StaticResource MyTextHintBrush}"  SelectedItem="{Binding CurPrinterName,Mode=TwoWay}" ItemsSource="{Binding PrinterNames}"></ComboBox>
+                            <TextBlock Width="auto" Style="{StaticResource TextBlockDefault}" Visibility="Collapsed" Margin="0,0,0,0">设置打印驱动：</TextBlock>
+                            <RadioButton Margin="0,0,0,0" Content="默认" Visibility="Collapsed" IsChecked="{Binding Config.drive_type,Mode=TwoWay,Converter={StaticResource IntToBooleanConverter},ConverterParameter=0}" GroupName="drive" />
+                            <RadioButton Margin="0,0,0,0" Content="通用" Visibility="Collapsed" GroupName="drive" IsChecked="{Binding Config.drive_type,Mode=TwoWay,Converter={StaticResource IntToBooleanConverter},ConverterParameter=1}"/>
+                            <TextBlock Width="auto"  Margin="10,0,0,0" FontSize="20"  Foreground="{StaticResource MyTextHintBrush}"  Style="{StaticResource TextBlockDefault}">医院名称</TextBlock>
+                            <hc:TextBox MinWidth="260" Name="tbHospitalName" FontSize="20" Margin="12,0,0,0" Foreground="{StaticResource MyTextHintBrush}"  Text="{Binding Config.hospital_name,Mode=TwoWay}" ToolTip="医院名称" hc:InfoElement.Placeholder="填写医院名称，将用于打印报告"></hc:TextBox>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <Border CornerRadius="8" Margin="10,10,10,0" Grid.Row="1" Padding="0" Style="{StaticResource BorderRegion}" >
+                <StackPanel Orientation="Vertical" Background="{StaticResource MyWhiteBrush}">
+                    <StackPanel Background="{StaticResource MyGroundBoxHeaderBrush}">
+                        <TextBlock Margin="10,20,0,20" Style="{StaticResource TextBlockDefault}"  HorizontalAlignment="Left" FontWeight="DemiBold" VerticalAlignment="Center" FontSize="20" Text="报告设置"></TextBlock>
+                    </StackPanel>
+                    <StackPanel Orientation="Vertical">
+                        <StackPanel Orientation="Horizontal">
+                            <ToggleButton Margin="10,10,0,0"  Foreground="{StaticResource MyTextHintBrush}" IsChecked="{Binding Config.is_auto_save}" FontSize="20" MinWidth="180"  Content="自动保存检测报告" Style="{StaticResource ToggleButtonSwitch}"></ToggleButton>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="10,10,0,0">
+                            <TextBlock Text="选择报告格式"  Foreground="{StaticResource MyTextHintBrush}" VerticalAlignment="Center" FontSize="20" Margin="0,0,0,0"/>
+                            <RadioButton Margin="18,0,0,0"  Foreground="{StaticResource MyTextHintBrush}" Content="PDF" FontSize="20" IsChecked="{Binding Config.save_type,Mode=TwoWay,Converter={StaticResource IntToBooleanConverter},ConverterParameter=0}" GroupName="save_type" />
+                            <RadioButton Margin="60,0,0,0"  Foreground="{StaticResource MyTextHintBrush}" Content="JPG" FontSize="20" GroupName="save_type" IsChecked="{Binding Config.save_type,Mode=TwoWay,Converter={StaticResource IntToBooleanConverter},ConverterParameter=1}"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="10,10,0,0">
+                            <TextBlock Text="选择保存路径："  Foreground="{StaticResource MyTextHintBrush}" VerticalAlignment="Center" FontSize="20" Margin="0,0,0,0"/>
+                            <TextBox Text="{Binding SaveFilePath}"  Foreground="{StaticResource MyTextHintBrush}" Style="{StaticResource TextBox.Small}" Margin="12,0,0,0" Width="476"/>
+                            <Button Style="{StaticResource  ButtonPrimary}"  FontSize="22" Margin="28,0,0,0" Padding="24,0,24,0" MinHeight="44" Content="选择" Command="{Binding CommandSelectSavePath}"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="10,10,0,0">
+                            <TextBlock Text="选择文件名命名规则 yyyy年MM月dd日+"  Foreground="{StaticResource MyTextHintBrush}"  FontSize="20" VerticalAlignment="Center" Margin="0,0,0,0"/>
+                            <RadioButton Margin="12,0,0,0" Content="条码"  FontSize="20" Foreground="{StaticResource MyTextHintBrush}" IsChecked="{Binding Config.file_name_type,Mode=TwoWay,Converter={StaticResource IntToBooleanConverter},ConverterParameter=0}" GroupName="file_name_type" />
+                            <RadioButton Margin="60,0,0,0" Content="编号"  FontSize="20" Foreground="{StaticResource MyTextHintBrush}" GroupName="file_name_type" IsChecked="{Binding Config.file_name_type,Mode=TwoWay,Converter={StaticResource IntToBooleanConverter},ConverterParameter=1}"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="10,10,0,0">
+                            <TextBlock Text="选择打印模板：" FontSize="20"  Foreground="{StaticResource MyTextHintBrush}" VerticalAlignment="Center" Margin="0,0,0,0"/>
+                            <TextBox Margin="12,0,0,0" Text="{Binding TemplateFilePath}" FontSize="20"  Foreground="{StaticResource MyTextHintBrush}" Style="{StaticResource TextBox.Small}" Width="476"/>
+                            <Button Style="{StaticResource  ButtonPrimary}" FontSize="22"  Margin="28,0,0,0"  Padding="24,0,24,0" MinHeight="44" Content="选择" Command="{Binding CommandSelectTemplatePath}"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="10,10,0,10">
+                            <TextBlock Text="选择双联卡打印模板：" FontSize="20"  Foreground="{StaticResource MyTextHintBrush}" VerticalAlignment="Center" Margin="0,0,0,0"/>
+                            <TextBox Margin="12,0,0,0" Text="{Binding DoubleTemplateFilePath}" FontSize="20"  Foreground="{StaticResource MyTextHintBrush}" Style="{StaticResource TextBox.Small}" Width="476"/>
+                            <Button Style="{StaticResource  ButtonPrimary}" FontSize="22"  Margin="28,0,0,0"  Padding="24,0,24,0" MinHeight="44" Content="选择" Command="{Binding CommandSelectDoubleTemplatePath}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <Border CornerRadius="8" Margin="10,10,10,0" Grid.Row="2" Padding="0" Style="{StaticResource BorderRegion}" >
+                <StackPanel Orientation="Vertical" Background="{StaticResource MyWhiteBrush}">
+                    <StackPanel Background="{StaticResource MyGroundBoxHeaderBrush}">
+                        <TextBlock Margin="10,20,0,20" Style="{StaticResource TextBlockDefault}"  HorizontalAlignment="Left" FontWeight="DemiBold" VerticalAlignment="Center" FontSize="20" Text="FTP上传设置"></TextBlock>
+                    </StackPanel>
+                    <StackPanel Orientation="Vertical">
+                        <StackPanel Orientation="Horizontal">
+                            <ToggleButton Margin="10,10,0,0"  Foreground="{StaticResource MyTextHintBrush}" IsChecked="{Binding Config.is_ftp_upload}" FontSize="20" MinWidth="180"  Content="开启FTP上传报告" Style="{StaticResource ToggleButtonSwitch}"></ToggleButton>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="10,10,0,0">
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,0">
+                                <TextBlock Text="服务器地址：" Width="120" FontSize="20" Foreground="{StaticResource MyTextHintBrush}" VerticalAlignment="Center" Margin="0,0,0,0"/>
+                                <TextBox Text="{Binding Config.ftp_url}" Margin="12,0,0,0" Width="390" FontSize="20"  Foreground="{StaticResource MyTextHintBrush}" Style="{StaticResource TextBox.Small}" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,0">
+                                <TextBlock Text="服务器文件夹名：" Margin="60,0,0,0" Width="160" FontSize="20"  Foreground="{StaticResource MyTextHintBrush}" VerticalAlignment="Center"/>
+                                <TextBox Text="{Binding Config.ftp_dir}" Margin="12,0,0,0" Width="390" FontSize="20"  Foreground="{StaticResource MyTextHintBrush}" ToolTip="存储在根目录可为空" Style="{StaticResource TextBox.Small}" />
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,10,0,10">
+                            <StackPanel Orientation="Horizontal" Margin="10,0,0,0">
+                                <TextBlock Text="用户名："  FontSize="20" TextAlignment="Right" Width="120" Foreground="{StaticResource MyTextHintBrush}" VerticalAlignment="Center" Margin="0,0,0,0"/>
+                                <TextBox Text="{Binding Config.ftp_name}" FontSize="20" Margin="12,0,0,0" Width="390" Foreground="{StaticResource MyTextHintBrush}"  Style="{StaticResource TextBox.Small}" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,0">
+                                <TextBlock Text="密码：" FontSize="20" Width="160" Margin="60,0,0,0" TextAlignment="Right" Foreground="{StaticResource MyTextHintBrush}"  VerticalAlignment="Center"/>
+                                <TextBox Text="{Binding Config.ftp_psw}" Margin="12,0,0,0" Width="390" FontSize="20"  Foreground="{StaticResource MyTextHintBrush}" Style="{StaticResource TextBox.Small}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <StackPanel Grid.Row="3" Orientation="Vertical" Margin="10,10,0,10" >
+                <Button  Style="{StaticResource ButtonPrimary}"  HorizontalContentAlignment="Center" Padding="62,12"  MinHeight="50" FontSize="20"  Content="保存配置" Command="{Binding CommandSaveConfig}" CommandParameter="{Binding ElementName=w}" />
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

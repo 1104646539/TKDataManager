@@ -1,0 +1,18 @@
+{
+  "is_auto_print": false,
+  "is_auto_save": false,
+  "is_ftp_upload": false,
+  "save_type": 0,
+  "drive_type": 0,
+  "file_name_type": 0,
+  "hospital_name": "",
+  "printer_name": "",
+  "save_path": "",
+  "template_path": "",
+  "double_template_path": "",
+  "ftp_url": "192.168.31.119",
+  "ftp_port": "",
+  "ftp_dir": "",
+  "ftp_name": "wl",
+  "ftp_psw": "wangluo"
+}

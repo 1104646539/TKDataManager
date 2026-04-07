@@ -1,0 +1,13 @@
+﻿<Window x:Class="TKDataManager.SelectMachineTypeWindow"
+           xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+           xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+           xmlns:hc="https://handyorg.github.io/handycontrol"
+           Width="400"
+           WindowStartupLocation="CenterScreen"
+           Title="请选择仪器类型"
+           Height="200">
+    <StackPanel Orientation="Vertical" Margin="30">
+        <hc:ComboBox Style="{StaticResource ComboBoxExtend}" Width="300" Name="ccbMachineName"></hc:ComboBox>
+        <Button  Content="确定" Width="200" Margin="0,10,0,0" Name="btnSelect"></Button>
+    </StackPanel>
+</Window>

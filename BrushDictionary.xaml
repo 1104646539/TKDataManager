@@ -1,0 +1,16 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="MyBackgroundBrush"  Color="{DynamicResource MyBackgroundColor}" />
+    <SolidColorBrush x:Key="MyTextHintBrush"  Color="{DynamicResource MyTextHint}" />
+    <SolidColorBrush x:Key="MyPrimaryBrush"  Color="{DynamicResource MyPrimaryColor}" />
+    <SolidColorBrush x:Key="MyTextTitleBrush"  Color="{DynamicResource MyTextTitle}" />
+    <SolidColorBrush x:Key="MyDataGridTitleHeaderBrush"  Color="{DynamicResource MyDataGridTitleHeaderColor}" />
+    <SolidColorBrush x:Key="MyDataGridTextBrush"  Color="{DynamicResource MyDataGridTextColor}" />
+    <SolidColorBrush x:Key="MyDataGridSelectTextBrush"  Color="{DynamicResource MyDataGridSelectTextColor}" />
+    <SolidColorBrush x:Key="MyDataGridSelectBgBrush"  Color="{DynamicResource MyDataGridSelectBgColor}" />
+    <SolidColorBrush x:Key="MyWhiteBrush"  Color="{DynamicResource MyWhiteColor}" />
+    <SolidColorBrush x:Key="MySuccessBrush"  Color="{DynamicResource SuccessColor}" />
+    <SolidColorBrush x:Key="MyGroundBoxHeaderBrush"  Color="{DynamicResource MyGroundBoxHeaderColor}" />
+    <SolidColorBrush x:Key="MyTitleBrush"  Color="{DynamicResource TitleColor}" />
+    <SolidColorBrush x:Key="MyDataGridHeaderBgBrush"  Color="{DynamicResource MyDataGridHeaderBgColor}" />
+</ResourceDictionary>

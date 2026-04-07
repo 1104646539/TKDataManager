@@ -1,0 +1,19 @@
+{
+  "is_open": false,
+  "connect_params": "Database=test;Data Source=127.0.0.1;User Id=root;Password=wangluo;pooling=false;CharSet=utf8;port=3306",
+  "db_type": 0,
+  "barcode": 0,
+  "match_type": 1,
+  "barcode_match": true,
+  "table_name": "patient_info",
+  "patient_name": "patient_name",
+  "patient_gender": "patient_gender",
+  "patient_age": "patient_age",
+  "qrcode": "qrcode",
+  "result_detection_num": "patient_num",
+  "detection_doctor": "detection_doctor",
+  "connect_type": 0,
+  "sp_name": "getinfo",
+  "key_name": "str",
+  "out_name": "ret"
+}

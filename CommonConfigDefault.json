@@ -1,0 +1,12 @@
+{
+  "detection_num": "1",
+  "port": "",
+  "last_id": "",
+  "connect_mode": 0,
+  "ip": "",
+  "machine_type": 0,
+  "show_today_time": true,
+  "cur_serial_port": "",
+  "foc_mode": 0,
+  "show_today": false
+} 

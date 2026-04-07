@@ -1,0 +1,30 @@
+﻿<!--<prism:PrismApplication x:Class="TKDataManager.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:TKDataManager"
+                        
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+         
+    </Application.Resources>
+</prism:PrismApplication>-->
+<prism:PrismApplication  xmlns:prism="http://prismlibrary.com/" x:Class="TKDataManager.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:TKDataManager"
+                         
+            >
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!--<ResourceDictionary Source="pack://application:,,,/HandyControl;component/Themes/SkinDefault.xaml"/>-->
+                <ResourceDictionary Source="MyTheme.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/HandyControl;component/Themes/Theme.xaml"/>
+                <ResourceDictionary Source="ColorDictionary.xaml"/>
+                <ResourceDictionary Source="MyGeometry.xaml"/>
+                <ResourceDictionary Source="BrushDictionary.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+
+</prism:PrismApplication>

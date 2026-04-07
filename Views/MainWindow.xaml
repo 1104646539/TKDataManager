@@ -1,0 +1,319 @@
+﻿<Window  x:Class="TKDataManager.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        d:DataContext="{d:DesignInstance vm:MainWindowViewModel}"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:TKDataManager"
+        xmlns:local1="clr-namespace:TKDataManager.converter"
+        xmlns:hc="https://handyorg.github.io/handycontrol"
+        xmlns:o="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options"
+        xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+        xmlns:prism="http://prismlibrary.com/"
+        prism:ViewModelLocator.AutoWireViewModel="True"
+        mc:Ignorable="d"
+        FontWeight="ExtraLight" 
+        ResizeMode="CanResize" 
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None" 
+        AllowsTransparency="True"
+        Background="{x:Null}"
+        xmlns:vm="clr-namespace:TKDataManager.ViewModels"
+        WindowState="Maximized"
+        hc:Dialog.Token="{Binding DialogToken}"
+        Width="1920"
+        Height="1050">
+    <Window.Resources>
+        <local1:ObjectConvert x:Key="objectConverter"></local1:ObjectConvert>
+        <local1:DateConverter x:Key="cDate"></local1:DateConverter>
+        <local1:ItemTCConConverter x:Key="itemTcCon"></local1:ItemTCConConverter>
+        <Style x:Key="btn_nap" TargetType="{x:Type Button}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}">
+                            <ContentPresenter VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"></ContentPresenter>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Opacity" Value="0.7"/>
+                </Trigger>
+                <!--<Trigger Property="IsMouseOver" Value="False">
+                    <Setter Property="Background" Value="#EEF0F5"/>
+                </Trigger>-->
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="48" UseAeroCaptionButtons="False" x:Name="windowChrome" CornerRadius="0" GlassFrameThickness="0"/>
+    </WindowChrome.WindowChrome>
+    <hc:SimplePanel Background="{StaticResource BackgroundBrush}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="44"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid Background="{StaticResource PrimaryBrush}" Grid.Row="0">
+                <TextBlock x:Name="tblTitle" Text="{Binding Title}" Foreground="White" FontSize="16" Margin="10 0 0 0" VerticalAlignment="Center"/>
+                <StackPanel  Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,10,0">
+                    <Button WindowChrome.IsHitTestVisibleInChrome="True"  Name="button_MiniSize"  Content="─" Style="{StaticResource btn_nap}" HorizontalAlignment="Right" Foreground="White" Margin="0 0 5 0" Height="30" Width="30"/>
+                    <Button WindowChrome.IsHitTestVisibleInChrome="True" Visibility="Collapsed" Name="button_MaxSize" Content="☐" Style="{StaticResource btn_nap}" HorizontalAlignment="Right" Foreground="White" Margin="0 0 5 0" Height="30" Width="30"/>
+                    <Button WindowChrome.IsHitTestVisibleInChrome="True" x:Name="btn_Close"  Content="✕" Style="{StaticResource btn_nap}" HorizontalAlignment="Right" Foreground="White" Margin="0 0 5 0" Height="30" Width="30"/>
+                </StackPanel>
+            </Grid>
+            <Grid  Margin="10,10,10,10" Grid.Row="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="auto"></ColumnDefinition>
+                        <ColumnDefinition Width="*"></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel></StackPanel>
+                    <StackPanel Grid.Column="0"  Orientation="Horizontal" Background="{StaticResource BackgroundBrush}">
+                        <TextBlock Text="连接方式：" Foreground="{StaticResource MyTextHintBrush}" FontSize="16" Style="{StaticResource TextBlockDefault}" Margin="0,0,10,0"></TextBlock>
+                        <ComboBox Width="256" Height="44" Name="cbConnectMode" IsEnabled="{Binding SelectEnable}" ItemsSource="{Binding ConnectModes}" SelectedIndex="{Binding SelectConnectIndex,Mode=TwoWay}" DisplayMemberPath="Name" SelectedValuePath="Value" IsEditable="false"></ComboBox>
+                        <StackPanel Orientation="Horizontal" Visibility="{Binding ShowSerialPort}"  Name="spSerialPort" Background="{StaticResource BackgroundBrush}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Width="auto"  Foreground="{StaticResource MyTextHintBrush}" FontSize="16" Style="{StaticResource TextBlockDefault}" Margin="20,0,0,0" Text="选择串口："></TextBlock>
+                                <ComboBox Name="cbSerial" IsEnabled="{Binding SelectEnable}" Width="330" Height="44" ItemsSource="{Binding SerialPorts}" SelectedIndex="{Binding SelectSerialPortIndex,Mode=TwoWay}" MinWidth="180" Margin="5,0,0,0"></ComboBox>
+                            </StackPanel>
+                            <Button Name="btnOpenSerial" Width="136" Height="44" FontSize="22" Margin="24,0,0,0" Style="{DynamicResource ButtonPrimary}" Command="{Binding commandConnectSerialPort}" Content="{Binding SerialPortBtnText}"></Button>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Name="spNetwork" Visibility="{Binding ShowNetwork}" >
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Width="auto" Foreground="{StaticResource MyTextHintBrush}" Style="{StaticResource TextBlockDefault}" Margin="20,0,0,0"  FontSize="16" Text="IP:"></TextBlock>
+                                <TextBox  MinWidth="120" Foreground="{StaticResource MyTextHintBrush}" Name="tbIp" Margin="20,0,0,0" Text="{Binding CurIP}" Height="44" Width="142"></TextBox>
+                                <TextBlock Width="auto" Foreground="{StaticResource MyTextHintBrush}"  Style="{StaticResource TextBlockDefault}"  Margin="20,0,0,0" FontSize="16"  Text="Port:"></TextBlock>
+                                <TextBox MinWidth="60" Foreground="{StaticResource MyTextHintBrush}" Name="tbPort" Margin="20,0,0,0" Text="{Binding CurPort}" Height="44" Width="142"></TextBox>
+                            </StackPanel>
+                            <Button Name="btnOpenNetwork" Width="136" Height="44" FontSize="22" Margin="24,0,0,0" Style="{DynamicResource ButtonPrimary}" Command="{Binding commandConnectNetwork}" Content="{Binding NetworkBtnText}"></Button>
+                        </StackPanel>
+                    </StackPanel>
+                    <TextBlock Grid.Column="1" Name="tbNetworkState" Foreground="{Binding ConenctHinColor}" TextAlignment="Right" FontSize="16" Margin="0,0,10,0" Text="{Binding ConnectHint}"></TextBlock>
+                </Grid>
+
+                <StackPanel Grid.Row="1" Orientation="Vertical" Height="auto">
+                    <Border Style="{StaticResource BorderRegion}" Margin="0,16,0,0" Padding="10">
+                        <StackPanel Orientation="Vertical">
+                            <WrapPanel Orientation="Horizontal" ItemHeight="60">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock  Style="{StaticResource TextBlockDefault}" Width="80" FontSize="16" Foreground="{StaticResource MyTextHintBrush}" Text="医院条码："></TextBlock>
+                                    <hc:TextBox hc:InfoElement.Placeholder="请输入医院条码" FontSize="16"  TabIndex="1" TextAlignment="Left" VerticalAlignment="Center" Padding="10,0,0,0" Width="220" Height="44" Margin="12,0,10,0" Name="tbLisBarCode"  Text="{Binding PatientLisBarCode,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"></hc:TextBox>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Width="80" FontSize="16" Foreground="{StaticResource MyTextHintBrush}" Style="{StaticResource TextBlockDefault}"  Margin="0,0,0,0" IsEnabled="false">自带条码：</TextBlock>
+                                    <hc:TextBox  hc:InfoElement.Placeholder="请输入自带条码"  FontSize="16" TabIndex="2" TextAlignment="Left" VerticalAlignment="Center" Padding="10,0,0,0" Width="220" Height="44" Margin="12,0,10,0" Name="tbBarCode" Text="{Binding PatientBarCode,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"></hc:TextBox>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Width="80" FontSize="16"  Foreground="{StaticResource MyTextHintBrush}" Style="{StaticResource TextBlockDefault}" Margin="0,0,0,0">样本编号：</TextBlock>
+                                    <hc:TextBox hc:InfoElement.Placeholder="请输入样本编号" IsEnabled="{Binding IsNotManual}" FontSize="16" TabIndex="3" TextAlignment="Left" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="10,0,0,0" Width="220" Height="44" Margin="12,0,10,0" Name="tbResultNumber" Text="{Binding DetectionNumber,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"></hc:TextBox>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock  Style="{StaticResource TextBlockDefault}"  Width="80" FontSize="16" Foreground="{StaticResource MyTextHintBrush}" Margin="0,0,0,0" TextAlignment="Right" Text="姓名："></TextBlock>
+                                    <hc:TextBox hc:InfoElement.Placeholder="请输入姓名" FontSize="16" TabIndex="4" TextAlignment="Left" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="10,0,0,0" Width="220" Height="44" Margin="12,0,10,0"  Name="tbPatientName" Text="{Binding PatientName,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"></hc:TextBox>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource TextBlockDefault}"  Width="80" FontSize="16" Foreground="{StaticResource MyTextHintBrush}" Margin="0,0,0,0" TextAlignment="Right" Text="性别：" ></TextBlock>
+                                    <ComboBox hc:InfoElement.Placeholder="请输入性别"  TabIndex="5" ItemsSource="{Binding GenderList}" Style="{StaticResource ComboBoxExtend}"  SelectedValue="{Binding PatientGender}" VerticalAlignment="Center" Padding="8" FontSize="16"  Margin="12,0,10,0" Width="220" IsEditable="False"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock  Style="{StaticResource TextBlockDefault}"  Width="80" FontSize="16" Foreground="{StaticResource MyTextHintBrush}" Margin="0,0,0,0" TextAlignment="Right" Text="年龄:"></TextBlock>
+                                    <hc:TextBox hc:InfoElement.Placeholder="请输入年龄" FontSize="16" TabIndex="6" TextAlignment="Left" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="10,0,0,0" Width="220" Height="44" Margin="12,0,10,0" Name="tbPatientAge" Text="{Binding PatientAge,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"></hc:TextBox>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock  Style="{StaticResource TextBlockDefault}"  Width="80" FontSize="16" Foreground="{StaticResource MyTextHintBrush}" Margin="0,0,0,0" TextAlignment="Right" Text="检测医生："></TextBlock>
+                                    <hc:TextBox hc:InfoElement.Placeholder="请输入检测医生" FontSize="16" TabIndex="7" TextAlignment="Left" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="10,0,0,0" Width="220" Height="44" Margin="12,0,10,0" Name="tbDoctor" Text="{Binding Doctor,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"></hc:TextBox>
+                                </StackPanel>
+                            </WrapPanel>
+                            <StackPanel Margin="0,5,0,0" Orientation="Horizontal">
+                                <Button  hc:IconElement.Geometry="{StaticResource AddGeometry}" Name="btnNewInfo" Width="136" Height="44" FontSize="16"  Margin="10,0,0,0" Style="{StaticResource ButtonPrimary}"  Command="{Binding commandNewRecord}" Content="新建记录" >
+                                    <Button.CommandParameter>
+                                        <MultiBinding Converter="{ StaticResource ResourceKey=objectConverter}">
+                                            <Binding ElementName="tbLisBarCode"/>
+                                            <Binding ElementName="tbBarCode"/>
+                                        </MultiBinding>
+                                    </Button.CommandParameter>
+                                </Button>
+                                <Button hc:IconElement.Geometry="{StaticResource EditGeometry}" hc:IconElement.Height="20" hc:IconElement.Width="20" Name="btnSaveInfo" Width="136" Height="44" FontSize="16" Margin="15,0,0,0"   Command="{Binding commandUpdateRecord}" CommandParameter="{Binding ElementName=dgData,Path=SelectedItems}" Content="修改信息"></Button>
+                                <Button hc:IconElement.Geometry="{StaticResource ClearGeometry}" hc:IconElement.Height="20" hc:IconElement.Width="20" Name="btnClearInfo" Width="136" Height="44" FontSize="16" Margin="15,0,0,0" Command="{Binding commandClearText}" Content="清空信息"></Button>
+                                <Button hc:IconElement.Geometry="{StaticResource PrintGeometry}" hc:IconElement.Height="20" hc:IconElement.Width="20"   Width="136" Height="44" FontSize="16" Margin="15,0,0,0" Content="打印报告" Command="{Binding commandPrint}" CommandParameter="{Binding ElementName=dgData,Path=SelectedItems}"></Button>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+                <Grid Grid.Row="2" Margin="0,10,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="auto"></ColumnDefinition>
+                        <ColumnDefinition Width="*"></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+                    <!--<TextBlock Grid.Column="0"  FontSize="18" Foreground="#7B8088" Style="{StaticResource TextBlockDefault}" Text="{Binding UploadCount}" Name="tbCurrentCount"></TextBlock>-->
+                    <TextBlock Grid.Column="0"  FontSize="18" Style="{StaticResource TextBlockDefault}"  Name="tbCurrentCount">
+                        <Run Foreground="{StaticResource MyTextTitleBrush}"  Text="当前数量("></Run>
+                        <Run Foreground="{StaticResource PrimaryBrush}" Text="{Binding UploadCount}"></Run>
+                        <Run Foreground="{StaticResource MyTextTitleBrush}"  Text=")"></Run>
+                    </TextBlock>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Width="auto" VerticalAlignment="Center" HorizontalAlignment="Right">
+                        <Button Name="btnSkip" Padding="24,0,24,0" hc:IconElement.Height="20" hc:IconElement.Width="20"  Height="44" CommandParameter="{Binding ElementName=dgData,Path=SelectedItems}" FontSize="16" Margin="0,0,10,0" Content="跳过" Command="{Binding commandSkip}" Visibility="{Binding IsManual}"></Button>
+                        <Button Name="btnHistory"  hc:IconElement.Geometry="{StaticResource HisGeometry}" Padding="14,0,14,0" hc:IconElement.Height="20" hc:IconElement.Width="20"  Height="44" FontSize="16" Content="查看全部" Command="{Binding commandShowHis}"></Button>
+                        <Button  Margin="10,0,0,0"  Name="btnSetting" Content="设置" Padding="14,0,14,0" hc:IconElement.Geometry="{StaticResource SettingsGeometry}" hc:IconElement.Height="20" hc:IconElement.Width="20" Height="44" FontSize="16"  Command="{Binding commandShowSettings}"></Button>
+                        <!--<Button  Margin="10,0,0,0"  Name="btnImportExcel" Content="导入Excel" Style="{StaticResource ButtonDefault}" FontSize="16" Height="50"  Visibility="Collapsed"></Button>-->
+                        <Button  Margin="10,0,0,0"  Name="btnExportExcel" Content="导出Excel" Padding="14,0,14,0" CommandParameter="{Binding ElementName=dgData,Path=SelectedItems}" hc:IconElement.Geometry="{StaticResource ExportExcelGeometry}" hc:IconElement.Height="20" hc:IconElement.Width="20"  Height="44" FontSize="16" Command="{Binding commandExportExcel}"></Button>
+                        <Button  Margin="10,0,0,0"  Name="btnExportReport" Content="导出报告" Padding="14,0,14,0" CommandParameter="{Binding ElementName=dgData,Path=SelectedItems}"  hc:IconElement.Geometry="{StaticResource ExportReportGeometry}" hc:IconElement.Height="20" hc:IconElement.Width="20"  Height="44" FontSize="16" Command="{Binding commandExportPdf}"></Button>
+                        <Button  Margin="10,0,0,0"  Name="btnUpload" Content="数据上传" Padding="14,0,14,0" CommandParameter="{Binding ElementName=dgData,Path=SelectedItems}"  hc:IconElement.Geometry="{StaticResource UploadGeometry}" hc:IconElement.Height="20" hc:IconElement.Width="20"  Height="44" FontSize="16" Command="{Binding commandUpload}"></Button>
+                        <Button  Margin="10,0,0,0"  Name="btnDataSync" Content="数据同步" Padding="14,0,14,0" Style="{StaticResource ButtonDefault}" Visibility="{Binding IsManual}"  hc:IconElement.Geometry="{StaticResource DataSyncGeometry}" hc:IconElement.Height="20" hc:IconElement.Width="20"  Height="44" FontSize="16"  Command="{Binding commandDataSync}"></Button>
+                    </StackPanel>
+                </Grid>
+                <DataGrid Grid.Row="3" hc:DataGridAttach.CanUnselectAllWithBlankArea="True" HeadersVisibility="All"
+                          Name="dgData" Margin="0,5,0,0" SelectedItem="{Binding SelectItem}"
+                          local1:BindingSelectItemsAttach.SelectedChange="True"
+                          local1:BindingSelectItemsAttach.SelectItemsAttach="{Binding SelectItems,Mode=OneWayToSource}"
+                          IsReadOnly="True" Visibility="Visible" Padding="0" Background="White"
+                          CanUserSortColumns="False" CanUserDeleteRows="False"
+                          AutoGenerateColumns="False" ItemsSource="{Binding UploadModels}">
+                    <DataGrid.Resources>
+                        <vm:BindingProxy x:Key="DataContextProxy" Data="{Binding}"/>
+                        <Style x:Key="DataGridCellStyle" TargetType="DataGridCell" BasedOn="{StaticResource MyDataGridCellStyle}">
+                            <Setter Property="FontWeight"  Value="DemiBold"/>
+                            <Setter Property="Background" Value="White"/>
+                            <Setter Property="BorderThickness" Value="0"/>
+                            <Setter Property="VerticalContentAlignment" Value="Center" />
+                            <Setter Property="HorizontalContentAlignment" Value="Left" />
+                            <Setter Property="Padding" Value="38,0,0,0"/>
+                            <Setter Property="FontSize" Value="18"/>
+                            <Style.Triggers>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter Property="Background" Value="{StaticResource MyDataGridSelectBgBrush}"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                        <Style x:Key="DataGridRowStyle" TargetType="DataGridRow">
+                            <Setter Property="Background" Value="White"/>
+                            <Setter Property="BorderThickness" Value="0"/>
+                            <Setter Property="VerticalContentAlignment" Value="Center" />
+                            <Setter Property="HorizontalContentAlignment" Value="Left" />
+                            <Style.Triggers>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter Property="Background" Value="{StaticResource MyDataGridSelectBgBrush}"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                        
+                    </DataGrid.Resources>
+                    <DataGrid.Columns>
+                        <!--<DataGridCheckBoxColumn Width="20" Header="" Binding="{Binding isSelect}"></DataGridCheckBoxColumn>-->
+                        <DataGridTextColumn Width="auto"  MinWidth="105"   FontSize="18" Foreground="{StaticResource MyDataGridTextBrush}" Header="编号" Binding="{Binding detectionNum,Mode=TwoWay}"></DataGridTextColumn>
+                        <DataGridTextColumn Width="auto" MinWidth="175"  FontSize="18" Foreground="{StaticResource MyDataGridTextBrush}" Header="医院条码"  Binding="{Binding lisBarcode,Mode=TwoWay}"/>
+                        <DataGridTextColumn Width="auto" MinWidth="175"   FontSize="18" Foreground="{StaticResource MyDataGridTextBrush}" Header="自带条码"  Binding="{Binding patient.patientNum,Mode=TwoWay}"/>
+                        <DataGridTextColumn Width="auto" MinWidth="60"  FontSize="18"  Foreground="{StaticResource MyDataGridTextBrush}" Header="姓名"  Binding="{Binding patient.patientName,Mode=TwoWay}"/>
+                        <DataGridTextColumn Width="auto" MinWidth="30"  FontSize="18"  Foreground="{StaticResource MyDataGridTextBrush}" Header="性别" Binding="{Binding patient.patientSex,Mode=TwoWay}"></DataGridTextColumn>
+                        <DataGridTextColumn Width="auto" MinWidth="40"  FontSize="18"  Foreground="{StaticResource MyDataGridTextBrush}" Header="年龄" Binding="{Binding patient.patientAge,Mode=TwoWay}"></DataGridTextColumn>
+                        <DataGridTextColumn Width="auto" MinWidth="80"   FontSize="18" Foreground="{StaticResource MyDataGridTextBrush}" Header="项目" Binding="{Binding project.projectName,Mode=TwoWay}"></DataGridTextColumn>
+                        <DataGridTemplateColumn Width="auto" Header="浓度">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Width="auto"   FontSize="18" MinWidth="50"  Foreground="{StaticResource MyDataGridTextBrush}">
+                                        <TextBlock.Text>
+                                            <MultiBinding Converter="{StaticResource ResourceKey=itemTcCon}">
+                                                <Binding  Path="project.code"/>
+                                                <Binding  Path="concentration"/>
+                                                <Binding  Path="concentration2"/>
+                                            </MultiBinding>
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTextColumn Width="auto" MinWidth="70"   FontSize="18" Foreground="{StaticResource MyDataGridTextBrush}" Header="检测结果" Binding="{Binding detectionResult}"></DataGridTextColumn>
+                        <DataGridTextColumn Width="auto" MinWidth="200"   FontSize="18" Foreground="{StaticResource MyDataGridTextBrush}" Header="检测时间" Binding="{Binding detectionTime,Converter={StaticResource cDate}}"></DataGridTextColumn>
+                        <DataGridTemplateColumn Header="详情">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Content="详情"  VerticalAlignment="Stretch" Style="{StaticResource ButtonDefault}" Command="{Binding Data.commandClickDetails,Source={StaticResource DataContextProxy}}" CommandParameter="{Binding}"></Button>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        
+                        <DataGridTemplateColumn  Header="T">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Width="auto"   FontSize="18" MinWidth="65"  Foreground="{StaticResource MyDataGridTextBrush}">
+                                        <TextBlock.Text>
+                                            <MultiBinding Converter="{StaticResource ResourceKey=itemTcCon}">
+                                                <Binding  Path="project.code"/>
+                                                <Binding  Path="t"/>
+                                                <Binding  Path="t2"/>
+                                         </MultiBinding>
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn  Header="C">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Width="auto"   FontSize="18" MinWidth="65"  Foreground="{StaticResource MyDataGridTextBrush}">
+                                        <TextBlock.Text>
+                                            <MultiBinding Converter="{StaticResource ResourceKey=itemTcCon}">
+                                                <Binding  Path="project.code"/>
+                                                <Binding  Path="c"/>
+                                                <Binding  Path="c2"/>
+                                            </MultiBinding>
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn  Header="T/C">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Width="auto"   FontSize="18" MinWidth="65"  Foreground="{StaticResource MyDataGridTextBrush}">
+                                        <TextBlock.Text>
+                                            <MultiBinding Converter="{StaticResource ResourceKey=itemTcCon}">
+                                                <Binding  Path="project.code"/>
+                                                <Binding  Path="dr"/>
+                                                <Binding  Path="dr2"/>
+                                            </MultiBinding>
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTextColumn Width="auto"   FontSize="18" MinWidth="200"  Foreground="{StaticResource MyDataGridTextBrush}" Header="登记时间" Binding="{Binding createTime,Converter={StaticResource cDate}}"></DataGridTextColumn>
+                    </DataGrid.Columns>
+                    <DataGrid.ColumnHeaderStyle>
+                        <Style TargetType="DataGridColumnHeader" >
+                            <Setter Property="FontWeight"  Value="DemiBold"/>
+                            <Setter Property="FontSize" Value="18"/>
+                            <Setter Property="Padding" Value="38,0,0,0"/>
+                            <Setter Property="VerticalContentAlignment" Value="Center" />
+                            <Setter Property="HorizontalContentAlignment" Value="Left" />
+                            <Setter Property="Background" Value="{StaticResource MyWhiteBrush}"/>
+                        </Style>
+                    </DataGrid.ColumnHeaderStyle>
+                    <DataGrid.CellStyle>
+                        <StaticResource ResourceKey="DataGridCellStyle"/>
+                    </DataGrid.CellStyle>
+                    <DataGrid.RowStyle>
+                        <StaticResource ResourceKey="DataGridRowStyle"/>
+                    </DataGrid.RowStyle>
+                    
+                </DataGrid>
+            </Grid>
+        </Grid>
+        <ScrollViewer VerticalScrollBarVisibility="Hidden" HorizontalAlignment="Right" Grid.Row="5" >
+            <StackPanel hc:Growl.Token="{Binding NTToken}"  VerticalAlignment="Top" Margin="0,10,10,10"/>
+        </ScrollViewer>
+    </hc:SimplePanel>
+</Window>
